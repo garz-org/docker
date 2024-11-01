@@ -2,20 +2,24 @@ version: '3.8'
 
 services:
   posts-api:
-    image: ggmartinez/laravel:php-82
+    build:
+      context: ../api-posts
+      dockerfile: ../docker/Dockerfile
     container_name: posts_api
     ports:
-      - "8001:8000"
+      - "8001:80"
     volumes:
       - ../api-posts/:/var/www/html
     networks:
       - laravel_network
 
   usuarios-api:
-    image: ggmartinez/laravel:php-82
+    build:
+      context: ../api-usuarios
+      dockerfile: ../docker/Dockerfile
     container_name: usuarios_api
     ports:
-      - "8002:8000"
+      - "8002:80"
     volumes:
       - ../api-usuarios/:/var/www/html
     networks:
@@ -27,23 +31,26 @@ services:
       DB_DATABASE: laravel
       DB_USERNAME: laravel
       DB_PASSWORD: laravel
-    command: php-fpm
 
   grupos-api:
-    image: ggmartinez/laravel:php-82
+    build:
+      context: ../api-grupos
+      dockerfile: ../docker/Dockerfile
     container_name: grupos_api
     ports:
-      - "8003:8000"
+      - "8003:80"
     volumes:
       - ../api-grupos/:/var/www/html
     networks:
       - laravel_network
 
   backoffice:
-    image: ggmartinez/laravel:php-82
+    build:
+      context: ../backoffice
+      dockerfile: ../docker/Dockerfile
     container_name: backoffice
     ports:
-      - "8004:8000"
+      - "8004:80"
     volumes:
       - ../backoffice/:/var/www/html
     networks:
