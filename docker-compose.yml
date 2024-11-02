@@ -1,78 +1,73 @@
 version: '3.8'
 
 services:
-  posts-api:
-    build:
-      context: ../api-posts
-      dockerfile: ../docker/Dockerfile
-    container_name: posts_api
+  api-grupos:
+    image: ggmartinez/laravel:php-82
+    container_name: api-grupos
+    env_file:
+      - .env  # Ahora todos apuntan al .env en la carpeta docker
+    working_dir: /app
+    volumes:
+      - ../api-grupos:/app
     ports:
       - "8001:80"
+    depends_on:
+      - db
+  
+  api-posts:
+    image: ggmartinez/laravel:php-82
+    container_name: api-posts
+    env_file:
+      - .env
+    working_dir: /app
     volumes:
-      - ../api-posts/:/var/www/html
-    networks:
-      - laravel_network
-
-  usuarios-api:
-    build:
-      context: ../api-usuarios
-      dockerfile: ../docker/Dockerfile
-    container_name: usuarios_api
+      - ../api-posts:/app
     ports:
       - "8002:80"
+    depends_on:
+      - db
+  
+  api-usuarios:
+    image: ggmartinez/laravel:php-82
+    container_name: api-usuarios
+    env_file:
+      - .env
+    working_dir: /app
     volumes:
-      - ../api-usuarios/:/var/www/html
-    networks:
-      - laravel_network
-    environment:
-      DB_CONNECTION: mysql
-      DB_HOST: db
-      DB_PORT: 3306
-      DB_DATABASE: laravel
-      DB_USERNAME: laravel
-      DB_PASSWORD: laravel
-
-  grupos-api:
-    build:
-      context: ../api-grupos
-      dockerfile: ../docker/Dockerfile
-    container_name: grupos_api
+      - ../api-usuarios:/app
     ports:
       - "8003:80"
-    volumes:
-      - ../api-grupos/:/var/www/html
-    networks:
-      - laravel_network
+    depends_on:
+      - db
 
   backoffice:
-    build:
-      context: ../backoffice
-      dockerfile: ../docker/Dockerfile
+    image: ggmartinez/laravel:php-82
     container_name: backoffice
+    env_file:
+      - .env
+    working_dir: /app
+    volumes:
+      - ../backoffice:/app
     ports:
       - "8004:80"
-    volumes:
-      - ../backoffice/:/var/www/html
-    networks:
-      - laravel_network
-
+    depends_on:
+      - db
+  
   db:
+    platform: "linux/amd64"
     image: mysql:5.7
-    container_name: mysql_db
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: laravel
-      MYSQL_USER: laravel
-      MYSQL_PASSWORD: laravel
+      MYSQL_DATABASE: pineatDB
     ports:
       - "3306:3306"
     volumes:
-      - db_data:/var/lib/mysql
-    networks:
-      - laravel_network
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 5
+      timeout: 20s
 
 volumes:
-  db_data:
-
-networks:
-  laravel_network:
+  dbdata:
