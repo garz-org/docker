@@ -4,58 +4,69 @@ services:
   api-grupos:
     image: ggmartinez/laravel:php-82
     container_name: api-grupos
+    environment:
+      - SKIP_SEEDERS=true
+      - SKIP_MIGRATIONS=true
     env_file:
-      - .env  # Ahora todos apuntan al .env en la carpeta docker
+      - .env
     working_dir: /app
     volumes:
       - ../api-grupos:/app
     ports:
-      - "8001:80"
+      - "8001:8000"
     depends_on:
       - db
   
   api-posts:
     image: ggmartinez/laravel:php-82
     container_name: api-posts
+    environment:
+      - SKIP_SEEDERS=true
+      - SKIP_MIGRATIONS=true
     env_file:
       - .env
     working_dir: /app
     volumes:
       - ../api-posts:/app
     ports:
-      - "8002:80"
+      - "8002:8000"
     depends_on:
       - db
   
   api-usuarios:
     image: ggmartinez/laravel:php-82
     container_name: api-usuarios
+    environment:
+      - SKIP_SEEDERS=true
+      - SKIP_MIGRATIONS=true
     env_file:
       - .env
     working_dir: /app
     volumes:
       - ../api-usuarios:/app
     ports:
-      - "8003:80"
+      - "8003:8000"
     depends_on:
       - db
 
   backoffice:
     image: ggmartinez/laravel:php-82
     container_name: backoffice
+    environment:
+      - SKIP_SEEDERS=true
+      - SKIP_MIGRATIONS=true
     env_file:
       - .env
     working_dir: /app
     volumes:
       - ../backoffice:/app
     ports:
-      - "8004:80"
+      - "8004:8000"
     depends_on:
       - db
   
   db:
-    platform: "linux/amd64"
-    image: mysql:5.7
+    image: mysql:8
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: pineatDB
@@ -63,6 +74,7 @@ services:
       - "3306:3306"
     volumes:
       - dbdata:/var/lib/mysql
+      - ../mysqldump.sql:/docker-entrypoint-initdb.d/dump.sql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
