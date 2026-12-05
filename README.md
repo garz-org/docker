@@ -62,6 +62,6 @@ Proyecto del grupo **GARZ**, 3.º BH de la Escuela Superior de Informática (ESI
 
 | Integrante | Rol | Trabajo principal |
 |---|---|---|
-| **Anna Mourelle** | Coordinadora (líder) | Infraestructura (Ansible, Docker), APIs, backoffice, frontend y base de datos |
+| **Anna Mourelle** | Coordinadora | Infraestructura (Ansible, Docker), APIs, backoffice, frontend y base de datos |
 | **Zoé Cardoso** | Sub-coordinadora | Frontend, organización del [tablero del proyecto](https://github.com/orgs/garz-org/projects/1/views/1) y plan de empresa (Formación Empresarial) |
 | **Gonzalo Gaite** | Miembro | Base de datos y documentación de Análisis y Diseño de Aplicaciones |
